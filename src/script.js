@@ -4556,7 +4556,8 @@
       }
       return inp ? { input: inp, price: per } : null;
     }).filter(Boolean);
-    // LOCAL50 retired 2026-12-03 (owner request)
+    // codes that were valid once: a gentle note instead of "not recognized"
+    var EXPIRED = { LOCAL50: 'This code has expired' };   // retired 2026-12-03
     var CODES = { LOCAL100: { pct: 100, msg: 'Code applied: your seats are covered' },
                   AVI10: { pct: 10, msg: 'Code applied: 10% off your seats' },
                   SUBSIDIZED: { pct: 30, msg: 'Code applied: 30% off your seats' } };
@@ -4578,6 +4579,7 @@
       var off = def ? Math.round(sub * def.pct / 100) : 0;
       if (!raw) { msg.textContent = ''; }
       else if (def) { msg.textContent = def.msg; msg.style.color = '#2E9E5B'; }
+      else if (EXPIRED[raw.toUpperCase()]) { msg.textContent = EXPIRED[raw.toUpperCase()]; msg.style.color = '#C4C8CA'; }
       else { msg.textContent = 'Code not recognized'; msg.style.color = '#D9776A'; }
       if (amtIn.value !== String(off)) {
         busy = true;
