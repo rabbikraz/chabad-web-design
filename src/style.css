@@ -6821,3 +6821,23 @@ html:not(#sbx) #shabbatFormContainer .sb-meal-sh-hidden { display: none !importa
 #shabbatFormContainer .sb-meal-sh-card p { margin: 0 0 14px; font-size: 1.05rem; line-height: 1.5; }
 #shabbatFormContainer .sb-meal-sh-card .sb-btn { display: inline-block; text-decoration: none; }
 #shabbatFormContainer .sb-meal-sh-card p.sb-meal-sh-note { margin: 14px 0 0; font-size: .92rem; opacity: .75; }
+
+/* Shabbaton form: sold-out seat lines (SOLD_OUT in initShabbatDiscount) */
+html:not(#sbx):not(#sbx2) body.cco_body form.userform-form li.form-line.sb-soldout .custom-number-wrapper,
+html:not(#sbx):not(#sbx2) body.cco_body form.userform-form li.form-line.sb-soldout .form-input { opacity: .35; pointer-events: none; }
+html:not(#sbx):not(#sbx2) body.cco_body form.userform-form li.form-line.sb-soldout .qty-btn { visibility: hidden !important; }
+html:not(#sbx):not(#sbx2) body.cco_body form.userform-form li.form-line.sb-soldout .form-label-left label { opacity: .75; }
+html:not(#sbx):not(#sbx2) body.cco_body form.userform-form li.form-line.sb-soldout .form-label-left label .sb-soldout-tag,
+.sb-soldout-tag {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #FF5A1F;
+  color: #fff !important;
+  font: 700 11.5px/1.4 Inter, system-ui, sans-serif !important;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  opacity: 1;
+}

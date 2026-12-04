@@ -4541,6 +4541,32 @@
     f.setAttribute('data-sb-shdisc', '1');
     amtLi.style.display = 'none';
 
+    /* SOLD OUT seats (owner 2026-12-04: Friday night sold out). The line
+       stays visible with a "Sold out" tag, its qty is forced to 0 and the
+       +/- buttons are dead. Full Shabbaton includes Friday dinner, so it
+       closes with it. Remove a label here to reopen it. */
+    var SOLD_OUT = ['friday night: dinner and real talk', 'full shabbaton'];
+    SOLD_OUT.forEach(function (label) {
+      var li = byLabel(label), inp = li && li.querySelector('input');
+      if (!li || !inp) return;
+      li.classList.add('sb-soldout');
+      inp.value = '0';
+      inp.readOnly = true;
+      inp.setAttribute('tabindex', '-1');
+      fire(inp, ['input', 'change']);
+      li.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('.qty-btn, button')) { e.preventDefault(); e.stopPropagation(); }
+        if (inp.value !== '0') { inp.value = '0'; fire(inp, ['input', 'change']); }
+      }, true);
+      var lab = li.querySelector('.form-label-left label, .form-label label, label.form-label');
+      if (lab && !lab.querySelector('.sb-soldout-tag')) {
+        var tag = document.createElement('span');
+        tag.className = 'sb-soldout-tag';
+        tag.textContent = 'Sold out';
+        lab.appendChild(tag);
+      }
+    });
+
     var SEATS = [
       ['friday night: dinner and real talk', 100],
       ['shabbat day: kiddush and conversation', 100],
