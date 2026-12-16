@@ -3217,6 +3217,24 @@
      and Hebcal holiday families, adjacent Shabbat merged, meals derived per
      day exactly like deriveMeals() in the main form) so the row lands in the
      tab the main form uses for that event, with matching meal columns. */
+  /* ===== GOOGLE ADS CONVERSIONS (shared by the forms below) =====
+     The Custom Footer Code loads the Google tag and registers AW-951053189.
+     label = the part after the slash in the conversion action's send_to. */
+  function csbTrackConversion(label, value, transactionId) {
+    try {
+      if (!label || typeof window.gtag !== 'function') return;
+      window.gtag('event', 'conversion', {
+        send_to: 'AW-951053189/' + label,
+        value: parseFloat(value) || 0,
+        currency: 'USD',
+        transaction_id: String(transactionId || '')
+      });
+    } catch (err) { console.error('Conversion tracking failed:', err); }
+  }
+  function csbPaidAmount(details) {
+    try { return details.purchase_units[0].amount.value; } catch (err) { return 0; }
+  }
+
   function initLatePayment() {
     if (!document.getElementById('sbPayFormContainer')) return;
     document.body.classList.add('sb-latepay');   // page-level hooks (centered title) in style.css
@@ -3757,6 +3775,7 @@
                 onApprove: function (data, actions) {
                     return actions.order.capture().then(function (details) {
                         submitToGoogleSheets(details);
+                        csbTrackConversion('u6g-CK2y880dEIXXv8UD', csbPaidAmount(details), details.id);   // Shabbat Meal Reservation
                         byId('payForm').style.display = 'none';
                         byId('successMessage').style.display = 'block';
                         byId('successMessage').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -4358,6 +4377,7 @@
       this.innerText = 'Processing...';
       this.disabled = true;
       submitToGoogleSheets({ id: 'MANUAL_DISCOUNT' });
+      csbTrackConversion('m72QCPud9s0dEIXXv8UD', byId('skmSumTotal').innerText, 'MANUAL-' + new Date().getTime());   // Holiday Meal Reservation
       setTimeout(showSuccess, 900);
     });
 
@@ -4379,6 +4399,7 @@
           onApprove: function (data, actions) {
             return actions.order.capture().then(function (details) {
               submitToGoogleSheets(details);
+              csbTrackConversion('m72QCPud9s0dEIXXv8UD', csbPaidAmount(details), details.id);   // Holiday Meal Reservation
               showSuccess();
             });
           },
