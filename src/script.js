@@ -15,6 +15,28 @@
   'use strict';
 
   /* ------------------------------------------------------------------
+     IMPACT REPORT MENU LINK (2026-12-22)
+     The CMS menu is stuck on the old Impact Report page (aid 7769784, shows
+     "xml error") although that page is hidden and the new one (7770098) is
+     set to show. Point its links at the new page, and send anyone who lands
+     on the old page there too. Remove once ChabadOne fixes the menu.
+     ------------------------------------------------------------------ */
+  var IMPACT_OLD = /\/7769784(?=[\/?#]|$)/;
+  var IMPACT_NEW = '/templates/articlecco_cdo/aid/7770098/jewish/Impact-Report.htm';
+  function fixImpactLinks() {
+    document.querySelectorAll('a[href*="7769784"]').forEach(function (a) {
+      if (IMPACT_OLD.test(a.getAttribute('href'))) a.setAttribute('href', IMPACT_NEW);
+    });
+  }
+  try {
+    if (IMPACT_OLD.test(window.location.pathname) && window.top === window) {
+      window.location.replace(IMPACT_NEW);
+      return;
+    }
+    fixImpactLinks();
+  } catch (e) { /* never block the rest of the site */ }
+
+  /* ------------------------------------------------------------------
      LOGO MARK — DECISION FLAG (review before launch)
      true  = replace the CMS logo <img> with the arched monogram SVG
              from the design file.
@@ -4882,6 +4904,7 @@
     safe('sukkot-gutters', fixSukkotGutters);
     safe('membership-standalone', initMembershipStandalone);
     safe('membership-builder', initMembershipBuilder);
+    safe('impact-links', fixImpactLinks); // again: the menu and footer copies built above
   }
 
   // site.js is loaded at the FOOTER position (boot-footer.js) so it runs
