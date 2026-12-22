@@ -84,6 +84,10 @@
     '24234': { accent: '#70766B', accentDark: '#4A5243', band: '#3E4437',
                soft: '#ECEAE2', skin: 'sage', font: 'Rozha+One',
                flyerIntro: false, flyerNote: false },
+    // Wisdom & Whiskey, Dec 28 2026 (Jamaican menu): same flyer, same look
+    '24585': { accent: '#70766B', accentDark: '#4A5243', band: '#3E4437',
+               soft: '#ECEAE2', skin: 'sage', font: 'Rozha+One',
+               flyerIntro: false, flyerNote: false },
     // Jewish Women's Circle "Sparks of Wisdom" (flyer: blush, plum serif, gold)
     '24330': { accent: '#5B3F66', accentDark: '#452F4E', band: '#5B3F66',
                soft: '#F5ECF1', skin: 'blush', layout: 'split',
@@ -342,7 +346,7 @@
   /* Pages whose CMS title duplicates their own content heading: hide the
      article header (style.css, html.sb-notitle). Flagged early by boot.js
      too; this is the fallback. Override with window.SB_NOTITLE_PAGES. */
-  var NOTITLE_PAGES = window.SB_NOTITLE_PAGES || ['7080118', '7474052', '7437612', '7407611', '7407897', 'eventid/24234', 'eventid/24330', 'eventid/24439', '7629705', '7629737', '7629749', '7629781', '7157257', '7224263', '7224206', '7223919', '7232040', '7232029', '7640802'];
+  var NOTITLE_PAGES = window.SB_NOTITLE_PAGES || ['7080118', '7474052', '7437612', '7407611', '7407897', 'eventid/24234', 'eventid/24585', 'eventid/24330', 'eventid/24439', '7629705', '7629737', '7629749', '7629781', '7157257', '7224263', '7224206', '7223919', '7232040', '7232029', '7640802'];
 
   function applyNoTitle() {
     var href = window.location.href;
